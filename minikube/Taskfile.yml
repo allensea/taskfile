@@ -1,0 +1,27 @@
+# https://taskfile.dev
+
+
+
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task -l
+    silent: true
+
+  install:
+    desc: Install Minikube as per https://minikube.sigs.k8s.io/docs/start/
+    cmds:
+      - curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+      - sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+
+  start:
+    desc: Start Minikube with specific version
+    cmds:
+      - minikube start --kubernetes-version=v1.12.14
+
+  docker-env:
+    desc: Set Docker env to point at Minikube endpoint
+    cmds:
+      - eval $(minikube docker-env)

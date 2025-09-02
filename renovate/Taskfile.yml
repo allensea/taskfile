@@ -1,0 +1,25 @@
+# https://taskfile.dev
+
+version: '3'
+
+dotenv: ['.renovate.env','.secret.env']
+
+env:
+  DOCKER_RUN: docker run --rm -it --env-file=./.renovate.env --env-file=./.secret.env
+  RENOVATE_IMAGE: renovate/renovate:latest
+
+tasks:
+  default:
+    cmds:
+      - docker pull ${RENOVATE_IMAGE}
+    silent: true
+
+  run:
+    desc: Run renovate
+    cmds:
+      - docker run --rm -it -v ./config.json:/config.json --env-file=./.renovate.env --env-file=./.secret.env ${RENOVATE_IMAGE} allensea/*
+
+  help:
+    desc: Help 
+    cmds:
+      - docker run --rm -t ${RENOVATE_IMAGE} --help 
