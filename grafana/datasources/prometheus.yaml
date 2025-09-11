@@ -1,0 +1,12 @@
+apiVersion: 1
+
+datasources:
+  - name: prometheus
+    type: prometheus
+    access: proxy
+    url: https://localhost:8080/
+    jsonData:
+      tlsSkipVerify: true
+      prometheusType: Prometheus
+      prometheusVersion: 1.2.3
+      cacheLevel: 'Low'

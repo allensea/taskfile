@@ -1,0 +1,22 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  COMPOSE_PROJECT_NAME: grafana
+
+tasks:
+  default:
+    cmds:
+      - task -l
+    silent: true
+
+  up:
+    desc: Start local Grafana
+    cmds:
+      - docker compose up
+
+  down:
+    desc: Stop local Grafana
+    cmds:
+      - docker compose down --volumes --remove-orphans

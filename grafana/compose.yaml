@@ -1,0 +1,7 @@
+services:
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${PWD}/datasources:/etc/grafana/provisioning/datasources/
